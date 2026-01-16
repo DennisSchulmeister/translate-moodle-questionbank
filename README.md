@@ -16,7 +16,14 @@ to another language.
 Usage
 -----
 
-TODO - Describe usage
+Export your Moodle question bank as an XML file and then run the following command to translate
+all contained questions. Afterwards reimport the question bank in Moodle and create your tests.
+Make sure to have the environment variables set that are mentioned in [.env.template](.env.template),
+e.g. by copying it to `.env` and editing it accordingly.
+
+```sh
+poetry run tmqb -i example/webdev.xml -o example/webdev-en.xml -l English
+```
 
 Important Commands
 ------------------
