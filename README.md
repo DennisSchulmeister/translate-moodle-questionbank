@@ -47,6 +47,57 @@ The CLI entrypoint is registered in `[tool.poetry.scripts]` as `tmqb`, so you ca
 poetry run tmqb --help
 ```
 
+### User-local shortcut (symlink into the Poetry venv)
+
+If you want to run the CLI without typing `poetry run` every time, you can create a
+user-local shortcut that points at the *current* Poetry virtualenv.
+
+From the project root:
+
+```sh
+./update_local_bin.sh
+```
+
+This creates (or recreates) the symlink:
+
+* `~/.local/bin/tmqb` → `<poetry-venv>/bin/tmqb`
+
+Notes:
+
+* If Poetry recreates the virtualenv (e.g. after dependency changes), the old symlink may become
+	broken. Re-run `./update_local_bin.sh` to update it.
+* If `~/.local/bin/tmqb` exists but is *not* a symlink, the script aborts to avoid
+	overwriting anything.
+* Ensure `~/.local/bin` is on your `PATH`.
+
+### Other local install options
+
+1) Editable install into your user site-packages (no isolation)
+
+From the project root:
+
+```sh
+python -m pip install --user -e .
+```
+
+This creates the console script `tmqb` in `~/.local/bin` and links it to your current source
+directory. Imports always resolve to your live code, and you typically don’t need `poetry run`.
+Downside: dependencies are installed into your user site-packages, so there’s no isolation from
+other `--user` installs.
+
+2) Proper isolated user install (recommended for CLIs)
+
+Use `pipx` to install the CLI in an isolated environment while still exposing the command
+globally for your user:
+
+```sh
+pipx install .
+```
+
+This provides the `tmqb` command on your `PATH` (isolated from other Python projects). To update
+after changes, re-run `pipx install --force .`.
+
+
 Copyright
 ---------
 
