@@ -1,0 +1,20 @@
+[tool.poetry]
+name = "translate_moodle_questionsbank"
+version = "1.0.0"
+description = "Translate Moodle Question Banks"
+authors = ["Dennis Schulmeister-Zimolong <dennis@wpvs.de>"]
+homepage = "https://wpvs.de"
+repository = "https://github.com/DennisSchulmeister/translate-moodle-questionbank"
+license = "BSD-3-Clause"
+readme = "README.md"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+tmqb = "translate_moodle_questionsbank.app:main"
+
+[tool.poetry.dependencies]
+python = ">=3.13,<4"
+python-dotenv = "^1.0.1"
